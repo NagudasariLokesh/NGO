@@ -1,0 +1,33 @@
+The Final Project: A Website for the NGO's Two Old Age Homes
+
+What it is
+A simple website for your client's NGO. It shows their work and lets people contact them or donate. Every request goes straight to your client's WhatsApp.
+
+What visitors see
+1. Home: NGO name, a short message, a photo, and 3 big buttons: Donate, Volunteer, Admission Enquiry.
+2. About Us: who runs the NGO and why.
+3. Our Two Homes: one card per home, with photo, address, facilities and map.
+4. Help Us: how to donate, volunteer, or give food and items.
+5. Gallery: photos of events and daily life.
+6. Contact: address, map and a WhatsApp button.
+
+How a request works
+1. A visitor fills a short form with their name, phone, which home, and what they need.
+2. They press Send.
+3. WhatsApp opens with the message already typed.
+4. The message goes to your client's number.
+
+How donations work
+1. The visitor sees the UPI QR code on the site.
+2. They pay from any UPI app.
+3. They press "I have donated" and send the payment screenshot on WhatsApp.
+4. Your client checks it and says thank you.
+
+What you need to build it
+- HTML, CSS and a little JavaScript, with no database and no server
+- Free hosting on Vercel or Netlify
+- From your client: the NGO name and logo, WhatsApp number, UPI ID or QR, and photos
+
+Later, if needed: Razorpay for card payments, automatic 80G receipts, and a Telugu/English language switch.
+
+Next step: should I build the first version now with sample details, so you can show it to your client?
