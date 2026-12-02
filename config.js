@@ -1,11 +1,25 @@
-// Site settings. Edit these values to update the whole site.
+/**
+ * Site settings.
+ * Edit the values here to change the trust name, contact details
+ * and the WhatsApp numbers used by the buttons.
+ *
+ * WhatsApp numbers: country code + number, no "+" and no spaces.
+ */
 window.NGO = {
   name: "Arun Kumar Seva Trust",
   tagline: "Care, dignity and a family for every elder",
-  whatsapp: "917601059161",            // country code + number, no + or spaces
   email: "info@arunkumarseva.org",
-  upiId: "8179775966@axl",
-  upiName: "Arun Kumar Seva Trust",
-  // Razorpay: put a real TEST key (rzp_test_...) to use real checkout.
-  razorpayKey: "rzp_test_XXXXXXXXXXXXXX",
+
+  // Which number each button sends its message to
+  whatsapp: {
+    oldAgeDonate: "917601059161", // Donate button on Old Age Homes
+    childrenDonate: "918179775966", // Donate button on Children's Homes
+    listNgo: "918179775966" // "List your NGO" button
+  },
+
+  // Pre-typed WhatsApp messages
+  messages: {
+    donate: "I would like to donate, please share the details of donation process.",
+    listNgo: "I want to list my NGO, please share me the details."
+  }
 };
