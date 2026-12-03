@@ -14,7 +14,7 @@ window.NGO = {
   whatsapp: {
     oldAgeDonate: "917601059161", // Donate button on Old Age Homes
     childrenDonate: "918179775966", // Donate button on Children's Homes
-    listNgo: "918179775966" // "List your NGO" button
+    listNgo: "919515881194" // "List your NGO" button
   },
 
   // Pre-typed WhatsApp messages
