@@ -99,9 +99,9 @@
     return whatsappLink(number, message);
   }
 
-  // Donation package cards. Each opens WhatsApp with the package, amount and home.
-  function packageCards(packages, number, home) {
-    const cards = packages
+  // Donation packages as compact rows. Each opens WhatsApp with the package, amount and home.
+  function packageRows(packages, number, home) {
+    const rows = packages
       .map((pack) => {
         const message = fill(window.NGO.messages.donatePackage, {
           package: pack.label,
@@ -109,16 +109,31 @@
           home: home.name
         });
         return `
-        <div class="package">
+        <div class="pack-row">
           <span class="icon-badge">${icon(pack.icon)}</span>
-          <strong>${esc(pack.label)}</strong>
-          <span class="muted">${esc(pack.text)}</span>
-          <span class="amount">&#8377;${esc(pack.amount)}${pack.test ? '<span class="test-tag">Test amount</span>' : ""}</span>
+          <div class="pack-text">
+            <strong>${esc(pack.label)}</strong>
+            <span class="amount">&#8377;${esc(pack.amount)}</span>
+          </div>
           <a class="btn" target="_blank" rel="noopener" href="${whatsappLink(number, message)}">Choose</a>
         </div>`;
       })
       .join("");
-    return `<div class="packages">${cards}</div>`;
+    const note = packages.some((pack) => pack.test) ? '<p class="test-note">Amounts shown are test values.</p>' : "";
+    return rows + note;
+  }
+
+  // Donation categories as small links (food, medicines ...)
+  function itemLinks(categories, number, home) {
+    const links = categories
+      .map(
+        (category) => `
+        <a class="item-link" target="_blank" rel="noopener" href="${donateUrl(number, category, home)}">
+          ${icon(category.icon)} ${esc(category.label)}
+        </a>`
+      )
+      .join("");
+    return `<div class="item-links">${links}</div>`;
   }
 
   function tags(home) {
@@ -129,5 +144,5 @@
     return `<ul>${home.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
   }
 
-  window.HomeParts = { find, notFound, infoRows, bankBlock, photos, map, strengthBox, facts, donateUrl, packageCards, tags, points };
+  window.HomeParts = { row, find, notFound, infoRows, bankBlock, photos, map, strengthBox, facts, packageRows, itemLinks, tags, points };
 })();

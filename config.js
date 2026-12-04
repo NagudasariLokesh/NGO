@@ -26,7 +26,8 @@ window.NGO = {
   whatsapp: {
     oldAgeDonate: "917601059161", // Donate buttons on Old Age Homes
     childrenDonate: "918179775966", // Donate buttons on Children's Homes
-    listNgo: "919515881194" // "List your NGO" button
+    listNgo: "919515881194", // "List your NGO" button
+    needHelp: "918179775966" // "Support" button on Need Help cases
   },
 
   // Donation categories shown on each home's page.
@@ -64,10 +65,11 @@ window.NGO = {
     ]
   },
 
-  // Pre-typed WhatsApp messages. {item}, {home}, {package} and {amount} are filled in by the page.
+  // Pre-typed WhatsApp messages. {item}, {home}, {package}, {amount}, {person} and {hospital} are filled in by the page.
   messages: {
     donateTo: "I would like to donate for {item} at {home}. Please share the details of donation process.",
     donatePackage: "I would like to donate the {package} package (Rs. {amount}) at {home}. Please share the details of donation process.",
-    listNgo: "I want to list my NGO, please share me the details."
+    listNgo: "I want to list my NGO, please share me the details.",
+    supportCase: "I would like to support {person}, who is in {hospital}. Please share how I can help."
   }
 };

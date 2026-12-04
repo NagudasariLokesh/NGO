@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dummy cover photo">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9b8"/><stop offset="1" stop-color="#fbeedd"/></linearGradient></defs>
+  <rect width="1600" height="520" fill="url(#sky)"/>
+  <circle cx="1500" cy="120" r="70" fill="#f3b98a"/>
+  <path d="M0 360c200-70 380-60 560-10s360 60 560-10 340-40 480 10v170H0z" fill="#9fc3b3"/>
+  <path d="M0 430c260-60 460-40 700 0s520 40 900-20v110H0z" fill="#6fa08f"/>
+  <g transform="translate(430 0)">
+  <rect x="640" y="270" width="320" height="170" fill="#f4ebe0"/>
+  <path d="M610 275l190-110 190 110z" fill="#c8654b"/>
+  <rect x="770" y="350" width="60" height="90" fill="#7a5a48"/>
+  <rect x="680" y="320" width="50" height="50" fill="#ffd98e"/>
+  <rect x="870" y="320" width="50" height="50" fill="#ffd98e"/>
+  <circle cx="400" cy="380" r="46" fill="#4f8576"/><rect x="394" y="400" width="12" height="50" fill="#6b4f3f"/>
+  <circle cx="1180" cy="390" r="52" fill="#4f8576"/><rect x="1174" y="410" width="12" height="50" fill="#6b4f3f"/>
+  </g>
+</svg>

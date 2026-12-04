@@ -3,13 +3,13 @@
  * The address says what to show:
  *   details.html?type=old-age&id=vanaprastam   old age home
  *   details.html?type=children&id=don-bosco    children's home (same template)
- *   details.html?type=need-help                Need Help (content to be added later)
+ *   details.html?type=need-help                Need Help (cards in js/cases.js)
  *   details.html?type=workers                  Support Workers (content to be added later)
  */
 (function () {
   "use strict";
 
-  const { $, esc, param, icon } = window.Site;
+  const { $, esc, param, icon, whatsappLink, fill } = window.Site;
   const P = window.HomeParts;
   const NGO = window.NGO;
   const page = $("#detail");
@@ -23,7 +23,8 @@
       packages: NGO.packages.oldAge,
       noun: "residents",
       back: "Old Age Homes",
-      anchor: "old-age"
+      anchor: "old-age",
+      cover: "images/cover-old-age.svg"
     },
     children: {
       list: window.HOMES.children,
@@ -32,19 +33,76 @@
       packages: NGO.packages.children,
       noun: "children",
       back: "Children's Homes",
-      anchor: "children"
+      anchor: "children",
+      cover: "images/cover-children.svg"
     }
   };
 
-  // Need Help and Support Workers (placeholders for now)
+  // Support Workers is a placeholder for now
   const PLACEHOLDERS = {
-    "need-help": { title: "Need Help", text: "People who are hospitalized and need assistance." },
     workers: { title: "Support Workers", text: "Find ways to support workers." }
   };
 
   const type = param("type");
-  const kind = HOME_TYPES[type] || (PLACEHOLDERS[type] ? null : HOME_TYPES["old-age"]);
+  const kind = HOME_TYPES[type] || (PLACEHOLDERS[type] || type === "need-help" ? null : HOME_TYPES["old-age"]);
   const home = kind ? P.find(kind.list) : null;
+
+  /* ---------- Need Help: every case is a card on this one page ---------- */
+  const rupees = (n) => `&#8377;${Number(n).toLocaleString("en-IN")}`;
+
+  function caseCard(item) {
+    const percent = Math.min(100, Math.round((item.raised / item.needed) * 100));
+    const c = item.concerned;
+    const message = fill(NGO.messages.supportCase, { person: item.name, hospital: item.hospital });
+    const phone = c.phone ? `<a href="tel:${esc(c.phone.replace(/\s/g, ""))}">${esc(c.phone)}</a>` : "";
+    const bank = P.bankBlock(item);
+
+    return `
+      <article class="card case-card">
+        <div class="card-head">
+          <div class="badge">${esc(item.name.replace(/^Baby of /, "").slice(0, 1).toUpperCase())}</div>
+          <div>
+            <h3>${esc(item.name)}</h3>
+            <div class="sub">${esc(item.hospital)} &middot; ${esc(item.area)}</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>${esc(item.situation)}</p>
+
+          <div class="progress" role="img" aria-label="${percent}% of the amount raised">
+            <div class="progress-bar" style="width: ${percent}%"></div>
+          </div>
+          <p class="progress-text"><strong>${rupees(item.raised)}</strong> raised of ${rupees(item.needed)}</p>
+
+          <div class="info">
+            ${P.row("Concerned person", esc(`${c.name} (${c.relation})`))}
+            ${P.row("Phone", phone)}
+          </div>
+
+          ${bank ? `<details class="bank-details"><summary>Bank details</summary>${bank}</details>` : ""}
+
+          <div class="actions">
+            <a class="btn" target="_blank" rel="noopener" href="${whatsappLink(NGO.whatsapp.needHelp, message)}">Support</a>
+          </div>
+        </div>
+      </article>`;
+  }
+
+  function renderNeedHelp() {
+    return `
+      <section class="banner">
+        <div class="container">
+          <p class="crumb"><a href="index.html">&larr; Home</a></p>
+          <h1>Need Help</h1>
+          <p>People who are hospitalized and need assistance.</p>
+        </div>
+      </section>
+
+      <div class="container">
+        <p class="test-note">These cases are test data and will be replaced with real, verified ones.</p>
+        <div class="cards case-cards">${window.CASES.map(caseCard).join("")}</div>
+      </div>`;
+  }
 
   /* ---------- Placeholder pages ---------- */
 
@@ -64,23 +122,13 @@
   }
 
   /* ---------- Home details (one template for every home) ---------- */
-  // Banner and a strip of key facts, then three tabs: Overview, Donate and Contact.
+  // Photo header and facts strip, then about and contact on the left,
+  // a "Support this home" card on the right.
   function renderHome(home, kind) {
-    const helpCards = kind.categories
-      .map(
-        (category) => `
-        <a class="help-card" target="_blank" rel="noopener"
-           href="${P.donateUrl(kind.number, category, home)}">
-          <span class="icon-badge">${icon(category.icon)}</span>
-          <strong>${esc(category.label)}</strong>
-          <span class="muted">${esc(category.text)}</span>
-          <span class="help-go">Donate &rarr;</span>
-        </a>`
-      )
-      .join("");
+    const cover = (home.photos && home.photos[0]) || kind.cover;
 
     return `
-      <section class="banner detail">
+      <section class="banner detail" style="background-image: linear-gradient(90deg, rgba(15, 45, 43, 0.92) 0%, rgba(15, 45, 43, 0.7) 50%, rgba(15, 45, 43, 0.15) 100%), url('${esc(cover)}')">
         <div class="container">
           <p class="crumb"><a href="index.html#${kind.anchor}">&larr; ${esc(kind.back)}</a></p>
           <h1>${esc(home.name)}</h1>
@@ -91,59 +139,53 @@
       <div class="container">
         ${P.facts(home, kind.noun)}
 
-        <div class="tabs" role="tablist" aria-label="Home details">
-          <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true">Overview</button>
-          <button class="tab tab-donate" role="tab" id="tab-donate" aria-controls="panel-donate" aria-selected="false" tabindex="-1">Donate</button>
-          <button class="tab" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1">Contact</button>
+        <div class="layout">
+          <div class="main-col">
+            <section>
+              <h2>About this home</h2>
+              ${P.tags(home)}
+              ${P.points(home)}
+              ${P.photos(home)}
+              ${P.bankBlock(home)}
+            </section>
+            <section>
+              <h2>Contact and location</h2>
+              <div class="info">${P.infoRows(home)}</div>
+              ${P.map(home)}
+            </section>
+          </div>
+
+          <aside class="donate-card">
+            <h2>Support this home</h2>
+            ${P.packageRows(kind.packages, kind.number, home)}
+            <h3>Or give something specific</h3>
+            ${P.itemLinks(kind.categories, kind.number, home)}
+          </aside>
         </div>
-
-        <section class="tab-panel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
-          <h2>About this home</h2>
-          ${P.tags(home)}
-          ${P.points(home)}
-          ${P.photos(home)}
-          ${P.bankBlock(home)}
-        </section>
-
-        <section class="tab-panel" role="tabpanel" id="panel-donate" aria-labelledby="tab-donate" hidden>
-          <h2>Ways to help</h2>
-          <div class="help-grid">${helpCards}</div>
-          <h2>Donation packages</h2>
-          ${P.packageCards(kind.packages, kind.number, home)}
-        </section>
-
-        <section class="tab-panel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" hidden>
-          <h2>Contact and location</h2>
-          <div class="info">${P.infoRows(home)}</div>
-          ${P.map(home)}
-        </section>
       </div>`;
   }
 
-  // Show one tab at a time. Arrow keys move between tabs.
-  function setupTabs() {
-    const tabs = Array.from(page.querySelectorAll(".tab"));
-    function select(tab) {
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute("aria-selected", String(on));
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-      });
-    }
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => select(tab));
-      tab.addEventListener("keydown", (event) => {
-        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-        if (!step) return;
-        const next = tabs[(i + step + tabs.length) % tabs.length];
-        select(next);
-        next.focus();
-      });
-    });
+  /* ---------- "Support this home" card stays in the middle of the screen ---------- */
+  // Pinned vertically centred below the page header while scrolling. When the
+  // card is taller than the screen it scrolls normally, so nothing is cut off.
+  const HEADER_GAP = 76;
+
+  function centreDonateCard() {
+    const card = $(".donate-card");
+    if (!card) return;
+    const room = window.innerHeight - HEADER_GAP - 16;
+    const fits = card.offsetHeight <= room && window.innerWidth > 900;
+    card.style.position = fits ? "sticky" : "static";
+    card.style.top = `${Math.max(HEADER_GAP, (window.innerHeight - card.offsetHeight) / 2)}px`;
   }
 
   /* ---------- Start ---------- */
+
+  if (type === "need-help") {
+    document.title = `Need Help – ${NGO.name}`;
+    page.innerHTML = renderNeedHelp();
+    return;
+  }
 
   if (PLACEHOLDERS[type]) {
     document.title = `${PLACEHOLDERS[type].title} – ${NGO.name}`;
@@ -158,5 +200,6 @@
 
   document.title = `${home.name} – ${NGO.name}`;
   page.innerHTML = renderHome(home, kind);
-  setupTabs();
+  centreDonateCard();
+  window.addEventListener("resize", centreDonateCard);
 })();

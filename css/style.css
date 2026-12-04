@@ -73,12 +73,6 @@ img {
   padding: 0 20px;
 }
 
-.muted {
-  color: var(--muted);
-  font-size: 14.5px;
-  margin: 4px 0 0;
-}
-
 .empty {
   padding: 30px 0;
   text-align: center;
@@ -345,7 +339,7 @@ li {
 iframe {
   display: block;
   width: 100%;
-  height: 220px;
+  height: 260px;
   margin: 14px 0;
   border: 0;
   border-radius: var(--radius);
@@ -395,33 +389,6 @@ iframe {
 }
 
 /* Donation packages */
-.packages {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  gap: 14px;
-}
-
-.package {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: var(--shadow);
-}
-
-.package strong {
-  color: var(--primary-dark);
-  font-family: Georgia, serif;
-}
-
-.package .btn {
-  margin-top: auto;
-  text-align: center;
-}
-
 .amount {
   display: flex;
   flex-wrap: wrap;
@@ -431,20 +398,11 @@ iframe {
   font-weight: 700;
 }
 
-.test-tag {
-  white-space: nowrap;
-  padding: 1px 8px;
-  border-radius: 4px;
-  background: #fff3cd;
-  color: #664d03;
-  font-size: 12px;
-  font-weight: 600;
-  vertical-align: middle;
-}
-
-/* Details banner leaves room for the facts strip that overlaps it */
+/* Details banner: photo behind the title, room for the facts strip */
 .banner.detail {
-  padding-bottom: 72px;
+  padding: 64px 0 88px;
+  /* the photo itself is set in js/details.js (home photo or the dummy cover) */
+  background: var(--primary-dark) center / cover no-repeat;
 }
 
 /* Facts strip, overlapping the bottom of the banner */
@@ -480,106 +438,184 @@ iframe {
 }
 
 /* Ways to help: four compact cards */
-.help-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 16px;
+
+/* Need Help cards */
+.case-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  align-items: start;
 }
 
-.help-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card);
-  color: var(--ink);
-  text-decoration: none;
-  box-shadow: var(--shadow);
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+.progress {
+  height: 10px;
+  margin: 14px 0 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e4ebe9;
 }
 
-.help-card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
+.progress-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
 }
 
-.help-card strong {
-  margin-top: 4px;
-  color: var(--primary-dark);
-  font-family: Georgia, serif;
-  font-size: 1.1rem;
-}
-
-.help-card .muted {
-  margin: 0;
+.card-body .progress-text {
+  margin: 0 0 14px;
+  color: var(--muted);
   font-size: 15px;
 }
 
-.help-go {
-  margin-top: auto;
-  padding-top: 6px;
-  color: var(--accent);
-  font-weight: 600;
+.bank-details {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfaf8;
 }
 
-/* Tabs: Overview, Donate, Contact */
-.tabs {
-  display: flex;
-  gap: 4px;
-  margin: 28px 0 0;
-  border-bottom: 2px solid var(--line);
-}
-
-.tab {
-  margin-bottom: -2px;
-  padding: 12px 22px;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 1.05rem;
+.bank-details summary {
+  padding: 10px 14px;
+  color: var(--primary-dark);
   font-weight: 600;
   cursor: pointer;
 }
 
-.tab:hover {
-  color: var(--primary-dark);
+.bank-details[open] summary {
+  border-bottom: 1px solid var(--line);
 }
 
-.tab[aria-selected="true"] {
-  border-bottom-color: var(--accent);
-  color: var(--primary-dark);
-}
-
-.tab-donate {
-  color: var(--accent);
-}
-
-.tab-panel {
-  padding-top: 28px;
-}
-
-.tab-panel[hidden] {
+.bank-details > h3 {
   display: none;
 }
 
-.tab-panel > h2:not(:first-child) {
-  margin-top: 40px;
+.bank-details .info {
+  padding: 0 14px 8px;
+  border-top: 0;
 }
 
-@media (max-width: 760px) {
-  .tab {
-    flex: 1;
-    padding: 12px 6px;
-    text-align: center;
+/* Note above the Need Help cards */
+.case-cards {
+  margin-top: 18px;
+}
+
+.container > .test-note {
+  margin: 20px 0 0;
+}
+
+/* On wide screens the map is taller, which gives the pinned donate card more room */
+@media (min-width: 901px) {
+  iframe {
+    height: 540px;
+  }
+}
+
+/* Details: information left, "Support this home" card right */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 32px;
+  align-items: start;
+}
+
+.donate-card {
+  /* position: sticky and top are set in js/details.js (centreDonateCard) */
+  margin-top: 26px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.donate-card h2 {
+  font-size: 1.35rem;
+}
+
+.donate-card h2::after {
+  margin-bottom: 14px;
+}
+
+.donate-card h3 {
+  margin: 16px 0 10px;
+  font-size: 1rem;
+}
+
+.pack-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.pack-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pack-text strong {
+  color: var(--primary-dark);
+  font-family: Georgia, serif;
+}
+
+.amount {
+  font-weight: 700;
+}
+
+.pack-row .btn {
+  padding: 7px 16px;
+}
+
+.test-note {
+  margin: 4px 0 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #fff3cd;
+  color: #664d03;
+  font-size: 13px;
+}
+
+.item-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.item-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.item-link .icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
   }
 
-  /* Phones: strength on its own row, area and phone side by side */
+  /* Donate card first on phones */
+  .donate-card {
+    order: -1;
+  }
+
   .facts {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
@@ -588,21 +624,16 @@ iframe {
   .facts .strength {
     grid-column: 1 / -1;
   }
+}
 
-  /* Two cards per row to keep the page short */
-  .help-grid,
-  .packages {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+/* Small phones: give the package names more room */
+@media (max-width: 480px) {
+  .donate-card {
+    padding: 18px 16px;
   }
 
-  .help-card,
-  .package {
-    padding: 14px;
-  }
-
-  .help-card .muted {
-    font-size: 14px;
+  .pack-row .icon-badge {
+    display: none;
   }
 }
 
