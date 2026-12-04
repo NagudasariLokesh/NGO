@@ -1,7 +1,8 @@
 /* ==========================================================
    Arun Kumar Seva Trust – styles
    1. Variables   2. Base   3. Header   4. Banner   5. Buttons
-   6. Notice & toolbar   7. Cards   8. Checklist   9. Footer
+   6. Notice   7. Cards   8. Home details page   9. Home page sections
+   10. Footer
    ========================================================== */
 
 /* 1. Variables */
@@ -51,6 +52,10 @@ a {
   color: var(--primary);
 }
 
+img {
+  max-width: 100%;
+}
+
 .container {
   max-width: 1080px;
   margin: 0 auto;
@@ -61,6 +66,16 @@ a {
   color: var(--muted);
   font-size: 14.5px;
   margin: 4px 0 0;
+}
+
+.empty {
+  padding: 30px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty[hidden] {
+  display: none;
 }
 
 section {
@@ -111,6 +126,7 @@ section h2::after {
 
 .nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 
@@ -127,9 +143,21 @@ section h2::after {
   color: var(--primary);
 }
 
-@media (max-width: 640px) {
+.nav a[aria-current="page"] {
+  background: #eef4f2;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
   .nav {
-    display: none;
+    margin-left: -12px;
   }
 }
 
@@ -138,6 +166,10 @@ section h2::after {
   padding: 44px 0 38px;
   background: linear-gradient(135deg, var(--primary-dark), var(--primary));
   color: #fff;
+}
+
+.banner.kids {
+  background: linear-gradient(135deg, #8a3b29, var(--accent));
 }
 
 .banner h1 {
@@ -151,6 +183,16 @@ section h2::after {
   margin: 0;
   opacity: 0.92;
 }
+
+.banner .crumb {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.banner .crumb a {
+  color: #fff;
+}
+
 
 @media (max-width: 640px) {
   .banner h1 {
@@ -186,7 +228,6 @@ section h2::after {
 }
 
 .btn-green {
-  margin-left: 28px; /* gap before "List your NGO" */
   border-color: var(--green);
   background: var(--green);
 }
@@ -203,13 +244,7 @@ section h2::after {
   color: #fff;
 }
 
-@media (max-width: 640px) {
-  .btn-green {
-    margin-left: 0;
-  }
-}
-
-/* 6. Notice and toolbar */
+/* 6. Notice */
 .notice {
   margin: 24px 0 18px;
   padding: 12px 16px;
@@ -219,59 +254,10 @@ section h2::after {
   font-size: 15.5px;
 }
 
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-#search {
-  flex: 1 1 280px;
-  padding: 11px 14px;
-  border: 1px solid #cfc9bd;
-  border-radius: 8px;
-  background: #fff;
-  font: inherit;
-}
-
-#search:focus {
-  outline: 2px solid #9cc3be;
-  border-color: var(--primary);
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip {
-  padding: 8px 16px;
-  border: 1px solid var(--primary);
-  border-radius: 99px;
-  background: #fff;
-  color: var(--primary);
-  font: inherit;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-.chip.active {
-  background: var(--primary);
-  color: #fff;
-}
-
-.empty {
-  padding: 30px 0;
-  text-align: center;
-  color: var(--muted);
-}
-
-/* 7. Cards */
+/* 7. Cards (home page lists) */
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 24px;
 }
 
@@ -291,10 +277,6 @@ section h2::after {
   transform: translateY(-2px);
 }
 
-.card[hidden] {
-  display: none;
-}
-
 .card-head {
   display: flex;
   align-items: center;
@@ -302,10 +284,6 @@ section h2::after {
   padding: 18px 20px;
   border-bottom: 1px solid var(--line);
   background: #eef4f2;
-}
-
-.card.children .card-head {
-  background: #fbeee9;
 }
 
 .badge {
@@ -322,10 +300,6 @@ section h2::after {
   font-weight: 700;
 }
 
-.card.children .badge {
-  background: var(--accent);
-}
-
 .card-head h3 {
   font-size: 1.12rem;
 }
@@ -335,19 +309,20 @@ section h2::after {
   font-size: 14px;
 }
 
-.card iframe {
-  display: block;
-  width: 100%;
-  height: 190px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-}
-
 .card-body {
   display: flex;
   flex: 1;
   flex-direction: column;
   padding: 18px 20px 20px;
+}
+
+.card-body p {
+  margin: 8px 0 0;
+}
+
+.card-body .actions {
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 .tags {
@@ -364,30 +339,25 @@ section h2::after {
   font-size: 14px;
 }
 
-.card.children .tag {
-  background: #f8e4dc;
-  color: #8a3b29;
-}
-
-.card-body ul {
+ul {
   margin: 12px 0;
   padding-left: 18px;
 }
 
-.card-body li {
+li {
   margin: 4px 0;
   font-size: 15.5px;
 }
 
 .info {
-  margin-top: auto;
-  padding-top: 8px;
+  margin: 12px 0;
   border-top: 1px solid var(--line);
+  padding-top: 8px;
 }
 
 .row {
   display: grid;
-  grid-template-columns: 70px 1fr;
+  grid-template-columns: 100px 1fr;
   gap: 10px;
   padding: 6px 0;
   border-bottom: 1px dashed var(--line);
@@ -403,33 +373,265 @@ section h2::after {
   word-break: break-word;
 }
 
-.card .actions {
-  margin-top: 16px;
+/* 8. Home details pages */
+iframe {
+  display: block;
+  width: 100%;
+  height: 220px;
+  margin: 14px 0;
+  border: 0;
+  border-radius: var(--radius);
 }
 
-/* 8. Checklist */
-.checklist {
-  margin: 20px 0 10px;
-  padding: 24px;
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 20px 0 0;
+}
+
+.photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.strength {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 14px;
+  padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: #eef4f2;
 }
 
-.checklist h2::after {
+.strength-label {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.strength-value {
+  color: var(--primary-dark);
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.strength-value.unknown {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.strength-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* In the children's banner the box sits on the coloured background */
+.banner .strength {
+  display: inline-flex;
+  min-width: 240px;
+  margin: 16px 0 0;
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Donation packages (both types) */
+.packages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px;
+}
+
+.package {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.package strong {
+  color: var(--primary-dark);
+  font-family: Georgia, serif;
+}
+
+.package .btn {
+  margin-top: auto;
+  text-align: center;
+}
+
+.amount {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.test-tag {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: #fff3cd;
+  color: #664d03;
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* Type A: old age home. Information left, help panel right */
+.layout-a {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 28px;
+  align-items: start;
+}
+
+.panel {
+  position: sticky;
+  top: 90px;
+  margin-top: 26px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.panel h2 {
+  font-size: 1.3rem;
+}
+
+.panel h2::after {
   margin-bottom: 14px;
 }
 
-.checklist ul {
+.panel h3 {
+  margin-top: 16px;
+}
+
+.donate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.donate-row .muted {
   margin: 0;
-  padding-left: 20px;
 }
 
-.checklist li {
-  margin: 6px 0;
+@media (max-width: 860px) {
+  .layout-a {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    position: static;
+    order: -1;
+  }
 }
 
-/* 9. Footer and back-to-top */
+/* Type B: children's home. Donation tiles first, then two columns */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.tile:hover {
+  background: #fbeee9;
+  transform: translateY(-2px);
+}
+
+.tile strong {
+  color: #8a3b29;
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+}
+
+.tile-go {
+  margin-top: 4px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.layout-b {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.layout-b .tag {
+  background: #f8e4dc;
+  color: #8a3b29;
+}
+
+@media (max-width: 760px) {
+  .layout-b {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* 9. Home page sections */
+.lead {
+  max-width: 44em;
+  margin: 0 0 20px;
+  font-size: 1.1rem;
+}
+
+.how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.how div {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.how strong {
+  display: block;
+  color: var(--primary-dark);
+  font-family: Georgia, serif;
+}
+
+.how span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.blurb {
+  max-width: 44em;
+  margin: -8px 0 20px;
+  color: var(--muted);
+}
+
+/* 10. Footer and back-to-top */
 #site-footer {
   margin-top: 40px;
   padding: 32px 0;

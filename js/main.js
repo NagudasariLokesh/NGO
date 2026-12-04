@@ -1,28 +1,22 @@
 /**
- * Page logic: builds the header, footer and home cards,
- * and handles search, filters, WhatsApp buttons and back-to-top.
- * Settings are in config.js, home details are in js/data.js.
+ * Shared page logic, used by both pages (index.html and details.html):
+ * header, footer, WhatsApp buttons and back-to-top.
+ * Settings are in config.js.
  */
 (function () {
   "use strict";
 
   const NGO = window.NGO;
-  const HOMES = window.HOMES;
-  // One entry per group of homes: where its data, list and donate number live
-  const GROUPS = [
-    { key: "old-age", homes: HOMES.oldAge, list: "#old-age-list", donate: NGO.whatsapp.oldAgeDonate },
-    { key: "children", homes: HOMES.children, list: "#children-list", donate: NGO.whatsapp.childrenDonate }
-  ];
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  /* ---------- Helpers ---------- */
+  /* ---------- Helpers (also used by the other scripts) ---------- */
 
   // Escape text before putting it into HTML
   function esc(text) {
     const div = document.createElement("div");
-    div.textContent = text;
+    div.textContent = text == null ? "" : text;
     return div.innerHTML;
   }
 
@@ -31,145 +25,84 @@
     return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   }
 
-  // Google Maps links for a home
-  function mapQuery(home) {
-    return encodeURIComponent(`${home.name} ${home.area} Visakhapatnam`);
+  // Fill {placeholders} in a message, e.g. fill(NGO.messages.donateTo, { item, home })
+  function fill(template, values) {
+    return template.replace(/\{(\w+)\}/g, (_, key) => values[key] || "");
   }
 
-  // One "label: value" row of the info block. Empty values are skipped.
-  function infoRow(label, valueHtml) {
-    return valueHtml ? `<div class="row"><span>${label}</span><div>${valueHtml}</div></div>` : "";
+  // Read a value from the page address, e.g. ?id=vanaprastam
+  function param(name) {
+    return new URLSearchParams(window.location.search).get(name);
   }
 
-  function initials(name) {
-    return name
-      .replace(/['’]/g, "")
-      .split(" ")
-      .slice(0, 2)
-      .map((word) => word[0])
-      .join("")
-      .toUpperCase();
+  // Inline SVG icon from js/icons.js
+  function icon(name) {
+    return `<svg class="icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${window.ICONS[name] || ""}</svg>`;
   }
+
+  window.Site = { $, esc, whatsappLink, fill, param, icon };
 
   /* ---------- Header and footer ---------- */
 
+  const NAV = [
+    { label: "Home", href: "index.html", page: "index" },
+    { label: "Old Age Homes", href: "index.html#old-age" },
+    { label: "Children's Homes", href: "index.html#children" },
+    { label: "Need Help", href: "details.html?type=need-help" },
+    { label: "Support Workers", href: "details.html?type=workers" }
+  ];
+
   function renderHeader() {
+    const current = document.body.dataset.page;
+    const links = NAV.map((item) => {
+      const active = item.page === current ? ' aria-current="page"' : "";
+      return `<a href="${item.href}"${active}>${esc(item.label)}</a>`;
+    }).join("");
+
     $("#site-header").innerHTML = `
       <div class="container header-bar">
-        <a class="brand" href="#top">
+        <a class="brand" href="index.html">
           <img src="images/logo.svg" alt="" width="38" height="38" />
           <span>${esc(NGO.name)}</span>
         </a>
-        <nav class="nav" aria-label="Sections">
-          <a href="#old-age">Old Age Homes</a>
-          <a href="#children">Children's Homes</a>
-        </nav>
+        <nav class="nav" aria-label="Main">${links}</nav>
       </div>`;
   }
 
   function renderFooter() {
+    const links = NAV.map((item) => `<li><a href="${item.href}">${esc(item.label)}</a></li>`).join("");
     $("#site-footer").innerHTML = `
-      <div class="container">
-        <strong>${esc(NGO.name)}</strong><br />
-        ${esc(NGO.tagline)}<br />
-        <a href="mailto:${esc(NGO.email)}">${esc(NGO.email)}</a>
+      <div class="container footer-grid">
+        <div>
+          <strong class="footer-name">${esc(NGO.name)}</strong>
+          <p>${esc(NGO.tagline)}</p>
+        </div>
+        <div>
+          <strong>Explore</strong>
+          <ul>${links}</ul>
+        </div>
+        <div>
+          <strong>Contact</strong>
+          <p><a href="mailto:${esc(NGO.email)}">${esc(NGO.email)}</a></p>
+        </div>
       </div>`;
   }
 
-  /* ---------- Home cards ---------- */
+  /* ---------- Buttons ---------- */
 
-  function renderCard(home, group) {
-    const phones = home.phones.map(esc).join(" &middot; ");
-    const searchText = [home.name, home.sub, home.area, home.address].join(" ").toLowerCase();
-
-    return `
-      <article class="card ${group.key}" data-search="${esc(searchText)}">
-        <div class="card-head">
-          <div class="badge">${esc(initials(home.name))}</div>
-          <div>
-            <h3>${esc(home.name)}</h3>
-            <div class="sub">${esc(home.sub)} &middot; ${esc(home.area)}</div>
-          </div>
-        </div>
-
-        <iframe
-          loading="lazy"
-          title="Map of ${esc(home.name)}"
-          src="https://www.google.com/maps?q=${mapQuery(home)}&output=embed"
-        ></iframe>
-
-        <div class="card-body">
-          <div class="tags">${home.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-          <ul>${home.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-
-          <div class="info">
-            ${infoRow("Address", esc(home.address))}
-            ${infoRow("Phone", phones)}
-            ${infoRow("Email", esc(home.email))}
-            ${infoRow("Note", esc(home.note))}
-          </div>
-
-          <div class="actions">
-            <a class="btn" href="${whatsappLink(group.donate, NGO.messages.donate)}"
-               target="_blank" rel="noopener">Donate</a>
-            <a class="btn btn-outline"
-               href="https://www.google.com/maps/search/?api=1&query=${mapQuery(home)}"
-               target="_blank" rel="noopener">Directions</a>
-          </div>
-        </div>
-      </article>`;
-  }
-
-  function renderLists() {
-    GROUPS.forEach((group) => {
-      $(group.list).innerHTML = group.homes.map((home) => renderCard(home, group)).join("");
+  // Any element with data-wa="<number key>" and data-msg="<message key>"
+  // becomes a WhatsApp link, e.g. data-wa="needHelp" data-msg="contactNeedHelp"
+  function setupWhatsappButtons() {
+    $$("[data-wa]").forEach((el) => {
+      const message = el.dataset.msg.split(".").reduce((obj, key) => obj[key], NGO.messages);
+      el.href = whatsappLink(NGO.whatsapp[el.dataset.wa], message);
+      el.target = "_blank";
+      el.rel = "noopener";
     });
-  }
-
-  /* ---------- Search and filter ---------- */
-
-  let activeFilter = "all";
-
-  function applyFilters() {
-    const query = $("#search").value.trim().toLowerCase();
-    let shown = 0;
-    const total = $$(".card").length;
-
-    $$("section[data-group]").forEach((section) => {
-      const group = section.dataset.group;
-      const groupAllowed = activeFilter === "all" || activeFilter === group;
-      let visibleInGroup = 0;
-
-      $$(".card", section).forEach((card) => {
-        const match = groupAllowed && card.dataset.search.includes(query);
-        card.hidden = !match;
-        if (match) visibleInGroup++;
-      });
-
-      section.hidden = visibleInGroup === 0;
-      shown += visibleInGroup;
+    $$("[data-email]").forEach((el) => {
+      el.href = `mailto:${NGO.email}`;
     });
-
-    $("#result-count").textContent = `Showing ${shown} of ${total} homes`;
-    $("#no-results").hidden = shown !== 0;
-  }
-
-  function setupFilters() {
-    $("#search").addEventListener("input", applyFilters);
-    $$(".chip[data-filter]").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        activeFilter = chip.dataset.filter;
-        $$(".chip[data-filter]").forEach((c) => c.classList.toggle("active", c === chip));
-        applyFilters();
-      });
-    });
-    applyFilters();
-  }
-
-  /* ---------- Buttons and scrolling ---------- */
-
-  function setupListNgoButton() {
-    $("#list-ngo-btn").href = whatsappLink(NGO.whatsapp.listNgo, NGO.messages.listNgo);
   }
 
   function setupBackToTop() {
@@ -183,8 +116,6 @@
 
   renderHeader();
   renderFooter();
-  renderLists();
-  setupListNgoButton();
-  setupFilters();
+  setupWhatsappButtons();
   setupBackToTop();
 })();

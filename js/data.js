@@ -4,6 +4,7 @@
  * To add or edit a home, change the entries below. The page updates itself.
  *
  * Fields:
+ *   id       Short unique name used in the page link (no spaces)
  *   name     Organisation name
  *   sub      Short description / parent organisation
  *   area     Locality in Visakhapatnam
@@ -13,10 +14,19 @@
  *   note     Optional note, e.g. something to verify
  *   tags     Short highlights
  *   points   Key facts
+ *
+ * Optional fields (a section is hidden when its field is missing):
+ *   contactPerson  Name and role of the concerned person
+ *   website        Official website link
+ *   whatsapp       The home's own WhatsApp number (country code + number)
+ *   count          { value: 51, note: "where this number comes from" }
+ *   photos         ["images/home.jpg", ...]
+ *   bank           { bankName, accountName, accountNumber, ifsc, upi }
  */
 window.HOMES = {
   oldAge: [
     {
+      id: "vanaprastam",
       name: "Vanaprastam Old Age Home",
       sub: "RBL Foundation",
       area: "Ayyappa Nagar / Kapparada",
@@ -24,7 +34,10 @@ window.HOMES = {
         "37-11-7, Pattabhi Reddy Thota, near Government Polytechnic College, Kapparada Road, Ayyappa Nagar, Visakhapatnam 530007",
       phones: ["+91 96666 22288"],
       email: "vanaprastam@gmail.com",
-      note: "Contact: Robbi Srinivasa Rao, Managing Trustee",
+      contactPerson: "Robbi Srinivasa Rao, Managing Trustee",
+      website: "https://www.vanaprastam.in/",
+      count: { value: 51, note: "Reported by the home on its website" },
+      note: "",
       tags: ["Free care for residents", "Medicines & healthcare", "Companionship"],
       points: [
         "Public charitable trust (reg. no. 62/2015), founded 2011; the home opened in 2012.",
@@ -34,6 +47,7 @@ window.HOMES = {
       ]
     },
     {
+      id: "srinija",
       name: "Srinija Retirement Homes",
       sub: "Retirement home & old age home",
       area: "Dwaraka Nagar / Rama Talkies Road",
@@ -42,6 +56,7 @@ window.HOMES = {
       phones: ["+91 90595 95022", "+91 89191 06992"],
       email: "srinijaretirementhomes@gmail.com",
       note: "",
+      count: { value: 25, note: "Test data. Replace with the real number." },
       tags: ["Assisted living", "Physiotherapy", "Nursing support"],
       points: [
         "Listed as a retirement home / assisted-living facility.",
@@ -50,6 +65,7 @@ window.HOMES = {
       ]
     },
     {
+      id: "sri-vaishnavi",
       name: "Sri Vaishnavi Retirement Homes",
       sub: "Senior living",
       area: "MVP Colony, Sector 4",
@@ -58,6 +74,7 @@ window.HOMES = {
       phones: ["+91 96666 00858"],
       email: "",
       note: "",
+      count: { value: 30, note: "Test data. Replace with the real number." },
       tags: ["Vegetarian meals", "Activities", "Palliative care"],
       points: [
         "Listed as a retirement / senior-living home with assisted-living support.",
@@ -66,6 +83,7 @@ window.HOMES = {
       ]
     },
     {
+      id: "visakha-life-care",
       name: "Visakha Life Care Old Age Home",
       sub: "& Homecare Services",
       area: "Seethammadara, Doctors Colony",
@@ -74,6 +92,7 @@ window.HOMES = {
       phones: ["+91 98482 99968"],
       email: "",
       note: "",
+      count: { value: 20, note: "Test data. Replace with the real number." },
       tags: ["Residential care", "Homecare", "Caregiver support"],
       points: [
         "Listed as a retirement home and home-health-care service.",
@@ -85,6 +104,7 @@ window.HOMES = {
 
   children: [
     {
+      id: "sos-childrens-village",
       name: "SOS Children's Village Visakhapatnam",
       sub: "SOS Children's Villages India",
       area: "Nerellavalasa, Bheemunipatnam",
@@ -92,7 +112,9 @@ window.HOMES = {
         "Beach Road, Nerellavalasa Rural, Bheemunipatnam, Visakhapatnam district 531163 (confirm the visitor entrance before travel)",
       phones: ["+91 89332 29165"],
       email: "",
+      website: "https://www.soschildrensvillages.in/",
       note: "Number is from a public listing. Verify with SOS India.",
+      count: { value: 60, note: "Test data. Replace with the real number." },
       tags: ["Family-based care", "Education", "Youth support"],
       points: [
         "Family-like alternative care instead of a dormitory-style orphanage.",
@@ -101,6 +123,7 @@ window.HOMES = {
       ]
     },
     {
+      id: "don-bosco",
       name: "Don Bosco Navajeevan Bala Bhavan",
       sub: "Vizag Navajeevan Bala Bhavan Society",
       area: "Allipuram, South Jail Road",
@@ -108,7 +131,9 @@ window.HOMES = {
         "D. No. 33-1-35, South Jail Road, Nerella Koneru, Allipuram, Visakhapatnam 530004",
       phones: ["+91 94948 70066", "0891-2729259"],
       email: "recvizagnavajeevandonbosco@gmail.com",
+      website: "https://www.donboscovizag.org/",
       note: "Society Reg. No. 1095 of 2005 (Salesian directory)",
+      count: { value: 45, note: "Test data. Replace with the real number." },
       tags: ["Shelter", "Bridge schooling", "Skill training"],
       points: [
         "Shelter for street and school-going children; rehabilitation for at-risk youth.",
@@ -117,6 +142,7 @@ window.HOMES = {
       ]
     },
     {
+      id: "spoorthi",
       name: "Spoorthi Orphanage",
       sub: "AIM Spoorthi Welfare Society",
       area: "Old Gajuwaka",
@@ -125,6 +151,7 @@ window.HOMES = {
       phones: ["+91 99511 39166"],
       email: "",
       note: "Legal entity and address are not confirmed.",
+      count: { value: 35, note: "Test data. Replace with the real number." },
       tags: ["Listed orphanage", "Verify before visiting"],
       points: [
         "A public directory links this number to an orphanage in Visakhapatnam.",
@@ -133,6 +160,7 @@ window.HOMES = {
       ]
     },
     {
+      id: "care-and-love",
       name: "Care & Love Orphanage",
       sub: "Special-needs residential care",
       area: "Madhavadhara, VUDA Layout",
@@ -140,6 +168,7 @@ window.HOMES = {
       phones: ["+91 89127 33711"],
       email: "",
       note: "",
+      count: { value: 22, note: "Children and women supported, reported earlier. Confirm the current number." },
       tags: ["Special education", "Physiotherapy", "Life skills"],
       points: [
         "Residential care for vulnerable children, including those with intellectual disabilities and hearing impairments.",

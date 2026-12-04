@@ -1,7 +1,7 @@
 /**
  * Site settings.
- * Edit the values here to change the trust name, contact details
- * and the WhatsApp numbers used by the buttons.
+ * Edit the values here to change the trust name, contact details,
+ * the WhatsApp numbers used by the buttons and the pre-typed messages.
  *
  * WhatsApp numbers: country code + number, no "+" and no spaces.
  */
@@ -12,14 +12,50 @@ window.NGO = {
 
   // Which number each button sends its message to
   whatsapp: {
-    oldAgeDonate: "917601059161", // Donate button on Old Age Homes
-    childrenDonate: "918179775966", // Donate button on Children's Homes
+    oldAgeDonate: "917601059161", // Donate buttons on Old Age Homes
+    childrenDonate: "918179775966", // Donate buttons on Children's Homes
     listNgo: "919515881194" // "List your NGO" button
   },
 
-  // Pre-typed WhatsApp messages
+  // Donation categories shown on each home's page.
+  // Old age homes and children's homes have different lists.
+  categories: {
+    oldAge: [
+      { icon: "food", label: "Food", text: "Donate food or a meal for the residents." },
+      { icon: "medicine", label: "Medicines", text: "Donate medicines for the residents." },
+      { icon: "blanket", label: "Blankets & Clothes", text: "Donate blankets and clothes for the residents." },
+      { icon: "calendar", label: "Monthly Support", text: "Support the home with a regular monthly contribution." }
+    ],
+    children: [
+      { icon: "book", label: "Education Support", text: "Support the education of the children." },
+      { icon: "food", label: "Food", text: "Donate food or a meal for the children." },
+      { icon: "clothes", label: "Clothes & Supplies", text: "Donate clothes and supplies for the children." },
+      { icon: "calendar", label: "Monthly Support", text: "Support the home with a regular monthly contribution." }
+    ]
+  },
+
+  // Donation packages shown on each home's page.
+  // TEST AMOUNTS: every amount below is a placeholder (test: true). Replace them
+  // with the real amounts and remove "test: true" so the "Test amount" label disappears.
+  packages: {
+    oldAge: [
+      { icon: "food", label: "Sponsor a Meal", text: "Sponsor a meal for the residents.", amount: 500, test: true },
+      { icon: "medicine", label: "Medicine Support", text: "Help cover medicines for the residents.", amount: 1000, test: true },
+      { icon: "blanket", label: "Blanket Kit", text: "Provide blankets for the residents.", amount: 1500, test: true },
+      { icon: "calendar", label: "Monthly Care Sponsor", text: "Support the home's care for one month.", amount: 5000, test: true }
+    ],
+    children: [
+      { icon: "food", label: "Sponsor a Meal", text: "Sponsor a meal for the children.", amount: 500, test: true },
+      { icon: "book", label: "School Supplies Kit", text: "Provide school supplies for a child.", amount: 1000, test: true },
+      { icon: "book", label: "Education Sponsor", text: "Support a child's education.", amount: 2500, test: true },
+      { icon: "calendar", label: "Monthly Care Sponsor", text: "Support the home's care for one month.", amount: 5000, test: true }
+    ]
+  },
+
+  // Pre-typed WhatsApp messages. {item}, {home}, {package} and {amount} are filled in by the page.
   messages: {
-    donate: "I would like to donate, please share the details of donation process.",
+    donateTo: "I would like to donate for {item} at {home}. Please share the details of donation process.",
+    donatePackage: "I would like to donate the {package} package (Rs. {amount}) at {home}. Please share the details of donation process.",
     listNgo: "I want to list my NGO, please share me the details."
   }
 };

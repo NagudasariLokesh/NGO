@@ -3,93 +3,67 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Our Homes – Arun Kumar Seva Trust</title>
-    <meta
-      name="description"
-      content="Directory of old age homes and children's homes in Visakhapatnam with address, location and donation help."
-    />
-    <meta property="og:title" content="Arun Kumar Seva Trust – Our Homes" />
+    <title>Arun Kumar Seva Trust</title>
+    <meta name="description" content="Arun Kumar Seva Trust – old age homes and children's homes in Visakhapatnam, help for hospitalized people, and support for workers." />
+    <meta property="og:title" content="Arun Kumar Seva Trust" />
     <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
-  <body>
+  <body data-page="index">
     <!-- Top bar (filled by js/main.js) -->
     <header id="site-header"></header>
 
     <main>
-      <!-- Page banner -->
+      <!-- Hero -->
       <section class="banner">
         <div class="container">
-          <h1>Old Age Homes &amp; Children's Homes in Visakhapatnam</h1>
-          <p>
-            A directory of 4 old age homes and 4 children's homes in
-            Visakhapatnam, Andhra Pradesh, collected from public information.
-          </p>
+          <h1>Arun Kumar Seva Trust</h1>
+          <p>Care, dignity and a family for every elder.</p>
           <div class="actions">
-            <a class="btn" href="#old-age">Old Age Homes (4)</a>
-            <a class="btn btn-outline-light" href="#children">Children's Homes (4)</a>
-            <a
-              class="btn btn-green"
-              id="list-ngo-btn"
-              target="_blank"
-              rel="noopener"
-              >List your NGO</a
-            >
+            <a class="btn" href="details.html?type=need-help">Need Help</a>
+            <a class="btn btn-outline-light" href="details.html?type=workers">Support Workers</a>
+            <a class="btn btn-green" data-wa="listNgo" data-msg="listNgo">List your NGO</a>
           </div>
         </div>
       </section>
 
       <div class="container">
-        <!-- Safety notice -->
+        <!-- Introduction -->
+        <section class="intro">
+          <h2>Support people who need care</h2>
+          <p class="lead">
+            This website brings old age homes, children's homes, hospitalized
+            people who need assistance, and workers who can be supported into
+            one place. Browse a section below, read the details, and reach out
+            on WhatsApp.
+          </p>
+          <div class="how">
+            <div><strong>1. Choose</strong><span>Pick a home, a person who needs help, or a worker to support.</span></div>
+            <div><strong>2. Read</strong><span>See the address, contact and details before you decide.</span></div>
+            <div><strong>3. Reach out</strong><span>Send a ready-written WhatsApp message with one tap.</span></div>
+          </div>
+        </section>
+
         <p class="notice">
-          <strong>Please verify first.</strong> Before sending money or
-          admitting someone, confirm the organisation's registration,
-          bank-account beneficiary, 80G status and receipts directly with them.
-          Details are as publicly listed and may have changed.
+          <strong>Please verify first.</strong> Before sending money or admitting
+          someone, confirm the registration, bank-account beneficiary and receipts
+          directly with the organisation or the concerned person. Details are as
+          publicly listed and may have changed.
         </p>
 
-        <!-- Search and filter -->
-        <div class="toolbar">
-          <input
-            id="search"
-            type="search"
-            placeholder="Search by name or area, e.g. Gajuwaka"
-            aria-label="Search homes"
-          />
-          <div class="filters" role="group" aria-label="Filter">
-            <button class="chip active" data-filter="all">All</button>
-            <button class="chip" data-filter="old-age">Old Age Homes</button>
-            <button class="chip" data-filter="children">Children's Homes</button>
-          </div>
-        </div>
-        <p id="result-count" class="muted" aria-live="polite"></p>
-
         <!-- Old age homes -->
-        <section id="old-age" data-group="old-age">
+        <section id="old-age">
           <h2>Old Age Homes</h2>
+          <p class="blurb">Old age homes in Visakhapatnam, collected from public information. Select a home to see its details and how to help.</p>
           <div class="cards" id="old-age-list"></div>
         </section>
 
         <!-- Children's homes -->
-        <section id="children" data-group="children">
+        <section id="children">
           <h2>Children's Homes</h2>
+          <p class="blurb">Children's homes in Visakhapatnam, collected from public information. Select a home to see its details and how to help.</p>
           <div class="cards" id="children-list"></div>
-        </section>
-
-        <p id="no-results" class="empty" hidden>
-          No homes match your search. Try a different name or area.
-        </p>
-
-        <!-- Visit checklist -->
-        <section class="checklist">
-          <h2>Before you visit</h2>
-          <ul>
-            <li>Call first and confirm the organisation is operating at the listed address, and ask about visiting hours.</li>
-            <li>Ask what is actually needed this week before bringing food, clothes or medicines.</li>
-            <li>Do not photograph residents or children without the organisation's permission.</li>
-            <li>Do not hand cash to residents or children. Use the official donation process and get a receipt.</li>
-          </ul>
         </section>
       </div>
     </main>
@@ -102,5 +76,6 @@
     <script src="config.js"></script>
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/listing.js"></script>
   </body>
 </html>
