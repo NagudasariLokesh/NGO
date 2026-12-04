@@ -1,18 +1,20 @@
 /**
- * Home page lists: old age homes and children's homes as cards.
+ * Home page: fills the founder card and the two lists of homes.
  * "View details" opens details.html for that home.
- * Home details are in js/data.js.
+ * Home details are in js/data.js, the founder is in config.js.
  */
 (function () {
   "use strict";
 
-  const { $, esc } = window.Site;
+  const { $, esc, icon } = window.Site;
+  const { oldAge, children } = window.HOMES;
+  const founder = window.NGO.founder;
 
-  // One entry per list: its data, where it is shown and its type in the page link
-  const LISTS = [
-    { homes: window.HOMES.oldAge, target: "#old-age-list", type: "old-age" },
-    { homes: window.HOMES.children, target: "#children-list", type: "children" }
-  ];
+  // Founder card (photo, name and role come from config.js)
+  $("#founder-photo").src = founder.photo;
+  $("#founder-photo").alt = `${founder.name}, ${founder.role}`;
+  $("#founder-name").textContent = founder.name;
+  $("#founder-role").textContent = founder.role;
 
   function initials(name) {
     return name
@@ -26,17 +28,17 @@
 
   function card(home, type) {
     return `
-      <article class="card ${type}">
+      <article class="card">
         <div class="card-head">
           <div class="badge">${esc(initials(home.name))}</div>
           <div>
             <h3>${esc(home.name)}</h3>
-            <div class="sub">${esc(home.sub)} &middot; ${esc(home.area)}</div>
+            <div class="sub">${esc(home.sub)}</div>
           </div>
         </div>
         <div class="card-body">
+          <p class="place">${icon("pin")} ${esc(home.area)}</p>
           <div class="tags">${home.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-          <p>${esc(home.points[0])}</p>
           <div class="actions">
             <a class="btn" href="details.html?type=${type}&id=${encodeURIComponent(home.id)}">View details</a>
           </div>
@@ -44,7 +46,6 @@
       </article>`;
   }
 
-  LISTS.forEach((list) => {
-    $(list.target).innerHTML = list.homes.map((home) => card(home, list.type)).join("");
-  });
+  $("#old-age-list").innerHTML = oldAge.map((home) => card(home, "old-age")).join("");
+  $("#children-list").innerHTML = children.map((home) => card(home, "children")).join("");
 })();

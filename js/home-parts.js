@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  const { esc, param, whatsappLink, fill } = window.Site;
+  const { esc, param, whatsappLink, fill, icon } = window.Site;
 
   const row = (label, valueHtml) =>
     valueHtml ? `<div class="row"><span>${label}</span><div>${valueHtml}</div></div>` : "";
@@ -83,6 +83,16 @@
     </div>`;
   }
 
+  // Strip under the banner: total strength, area and phone
+  function facts(home, noun) {
+    const fact = (label, value) => `<div class="fact"><span>${label}</span><strong>${value}</strong></div>`;
+    return `<div class="facts">
+      ${strengthBox(home, noun)}
+      ${fact("Area", esc(home.area))}
+      ${fact("Phone", esc((home.phones || [])[0] || "Not listed"))}
+    </div>`;
+  }
+
   // WhatsApp link for one donation category of one home
   function donateUrl(number, category, home) {
     const message = fill(window.NGO.messages.donateTo, { item: category.label, home: home.name });
@@ -100,6 +110,7 @@
         });
         return `
         <div class="package">
+          <span class="icon-badge">${icon(pack.icon)}</span>
           <strong>${esc(pack.label)}</strong>
           <span class="muted">${esc(pack.text)}</span>
           <span class="amount">&#8377;${esc(pack.amount)}${pack.test ? '<span class="test-tag">Test amount</span>' : ""}</span>
@@ -118,5 +129,5 @@
     return `<ul>${home.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`;
   }
 
-  window.HomeParts = { find, notFound, infoRows, bankBlock, photos, map, strengthBox, donateUrl, packageCards, tags, points };
+  window.HomeParts = { find, notFound, infoRows, bankBlock, photos, map, strengthBox, facts, donateUrl, packageCards, tags, points };
 })();

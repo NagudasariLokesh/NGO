@@ -4,66 +4,92 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Arun Kumar Seva Trust</title>
-    <meta name="description" content="Arun Kumar Seva Trust – old age homes and children's homes in Visakhapatnam, help for hospitalized people, and support for workers." />
+    <meta
+      name="description"
+      content="Arun Kumar Seva Trust – old age homes and children's homes in Visakhapatnam, and ways to help them."
+    />
     <meta property="og:title" content="Arun Kumar Seva Trust" />
     <link rel="icon" href="images/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
 
-  <body data-page="index">
+  <body>
     <!-- Top bar (filled by js/main.js) -->
     <header id="site-header"></header>
 
     <main>
       <!-- Hero -->
-      <section class="banner">
-        <div class="container">
-          <h1>Arun Kumar Seva Trust</h1>
-          <p>Care, dignity and a family for every elder.</p>
-          <div class="actions">
-            <a class="btn" href="details.html?type=need-help">Need Help</a>
-            <a class="btn btn-outline-light" href="details.html?type=workers">Support Workers</a>
-            <a class="btn btn-green" data-wa="listNgo" data-msg="listNgo">List your NGO</a>
+      <section class="banner hero">
+        <div class="container hero-grid">
+          <div>
+            <h1>Arun Kumar Seva Trust</h1>
+            <p>Care, dignity and a family for every elder.</p>
+            <p class="hero-text">
+              We help people find old age homes and children's homes in
+              Visakhapatnam and support them with food, medicines, clothes,
+              education and monthly contributions.
+            </p>
+            <div class="actions">
+              <a class="btn btn-green" data-wa="listNgo" data-msg="listNgo">List your NGO</a>
+            </div>
           </div>
+
+          <figure class="founder">
+            <img id="founder-photo" alt="" width="400" height="480" />
+            <figcaption>
+              <strong id="founder-name"></strong>
+              <span id="founder-role"></span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
       <div class="container">
-        <!-- Introduction -->
-        <section class="intro">
-          <h2>Support people who need care</h2>
-          <p class="lead">
-            This website brings old age homes, children's homes, hospitalized
-            people who need assistance, and workers who can be supported into
-            one place. Browse a section below, read the details, and reach out
-            on WhatsApp.
-          </p>
+        <!-- How it works -->
+        <section>
+          <h2>How it works</h2>
           <div class="how">
-            <div><strong>1. Choose</strong><span>Pick a home, a person who needs help, or a worker to support.</span></div>
-            <div><strong>2. Read</strong><span>See the address, contact and details before you decide.</span></div>
-            <div><strong>3. Reach out</strong><span>Send a ready-written WhatsApp message with one tap.</span></div>
+            <div><span class="step">1</span><strong>Choose</strong><span>Pick a home you would like to support.</span></div>
+            <div><span class="step">2</span><strong>Read</strong><span>See its address, contact and ways to help.</span></div>
+            <div><span class="step">3</span><strong>Reach out</strong><span>Send a ready-written WhatsApp message with one tap.</span></div>
           </div>
         </section>
-
-        <p class="notice">
-          <strong>Please verify first.</strong> Before sending money or admitting
-          someone, confirm the registration, bank-account beneficiary and receipts
-          directly with the organisation or the concerned person. Details are as
-          publicly listed and may have changed.
-        </p>
 
         <!-- Old age homes -->
         <section id="old-age">
           <h2>Old Age Homes</h2>
-          <p class="blurb">Old age homes in Visakhapatnam, collected from public information. Select a home to see its details and how to help.</p>
           <div class="cards" id="old-age-list"></div>
         </section>
 
         <!-- Children's homes -->
         <section id="children">
           <h2>Children's Homes</h2>
-          <p class="blurb">Children's homes in Visakhapatnam, collected from public information. Select a home to see its details and how to help.</p>
           <div class="cards" id="children-list"></div>
+        </section>
+
+        <!-- Need Help and Support Workers (open details.html) -->
+        <section>
+          <div class="cards">
+            <article class="card">
+              <div class="card-body">
+                <h3>Need Help</h3>
+                <p>People who are hospitalized and need assistance.</p>
+                <div class="actions">
+                  <a class="btn" href="details.html?type=need-help">Need Help</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-body">
+                <h3>Support Workers</h3>
+                <p>Find ways to support workers.</p>
+                <div class="actions">
+                  <a class="btn" href="details.html?type=workers">Support Workers</a>
+                </div>
+              </div>
+            </article>
+          </div>
         </section>
       </div>
     </main>
@@ -74,6 +100,7 @@
     <a href="#" class="to-top" id="to-top" aria-label="Back to top" hidden>↑</a>
 
     <script src="config.js"></script>
+    <script src="js/icons.js"></script>
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
     <script src="js/listing.js"></script>

@@ -45,42 +45,37 @@
 
   /* ---------- Header and footer ---------- */
 
-  const NAV = [
-    { label: "Home", href: "index.html", page: "index" },
-    { label: "Old Age Homes", href: "index.html#old-age" },
-    { label: "Children's Homes", href: "index.html#children" },
-    { label: "Need Help", href: "details.html?type=need-help" },
-    { label: "Support Workers", href: "details.html?type=workers" }
-  ];
-
   function renderHeader() {
-    const current = document.body.dataset.page;
-    const links = NAV.map((item) => {
-      const active = item.page === current ? ' aria-current="page"' : "";
-      return `<a href="${item.href}"${active}>${esc(item.label)}</a>`;
-    }).join("");
-
     $("#site-header").innerHTML = `
       <div class="container header-bar">
         <a class="brand" href="index.html">
           <img src="images/logo.svg" alt="" width="38" height="38" />
           <span>${esc(NGO.name)}</span>
         </a>
-        <nav class="nav" aria-label="Main">${links}</nav>
       </div>`;
   }
 
+  // Floating Share button (bottom-right of every page)
+  function renderShare() {
+    const box = document.createElement("div");
+    box.className = "share";
+    box.innerHTML = `
+      <div class="share-menu" id="share-menu" hidden>
+        <a id="share-whatsapp" target="_blank" rel="noopener">${icon("chat")} WhatsApp</a>
+        <button type="button" id="share-copy">${icon("link")} Copy link</button>
+      </div>
+      <button class="share-btn" id="share-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Share this page">
+        ${icon("share")}
+      </button>`;
+    document.body.appendChild(box);
+  }
+
   function renderFooter() {
-    const links = NAV.map((item) => `<li><a href="${item.href}">${esc(item.label)}</a></li>`).join("");
     $("#site-footer").innerHTML = `
       <div class="container footer-grid">
         <div>
           <strong class="footer-name">${esc(NGO.name)}</strong>
           <p>${esc(NGO.tagline)}</p>
-        </div>
-        <div>
-          <strong>Explore</strong>
-          <ul>${links}</ul>
         </div>
         <div>
           <strong>Contact</strong>
@@ -92,16 +87,60 @@
   /* ---------- Buttons ---------- */
 
   // Any element with data-wa="<number key>" and data-msg="<message key>"
-  // becomes a WhatsApp link, e.g. data-wa="needHelp" data-msg="contactNeedHelp"
+  // becomes a WhatsApp link, e.g. data-wa="listNgo" data-msg="listNgo"
   function setupWhatsappButtons() {
     $$("[data-wa]").forEach((el) => {
-      const message = el.dataset.msg.split(".").reduce((obj, key) => obj[key], NGO.messages);
-      el.href = whatsappLink(NGO.whatsapp[el.dataset.wa], message);
+      el.href = whatsappLink(NGO.whatsapp[el.dataset.wa], NGO.messages[el.dataset.msg]);
       el.target = "_blank";
       el.rel = "noopener";
     });
-    $$("[data-email]").forEach((el) => {
-      el.href = `mailto:${NGO.email}`;
+  }
+
+  /* ---------- Share ---------- */
+
+  // Opens the device's own share sheet when it exists (most phones).
+  // Otherwise shows a small menu with WhatsApp and Copy link.
+  function setupShare() {
+    const button = $("#share-btn");
+    const menu = $("#share-menu");
+    const copyButton = $("#share-copy");
+
+    const setMenu = (open) => {
+      menu.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+    };
+
+    button.addEventListener("click", async () => {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: document.title, text: NGO.shareText, url });
+        } catch (error) {
+          // The visitor closed the share sheet. Nothing to do.
+        }
+        return;
+      }
+      $("#share-whatsapp").href = `https://wa.me/?text=${encodeURIComponent(`${NGO.shareText} ${url}`)}`;
+      setMenu(menu.hidden);
+    });
+
+    copyButton.addEventListener("click", async () => {
+      const url = window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyButton.lastChild.textContent = " Link copied";
+      } catch (error) {
+        window.prompt("Copy this link", url);
+      }
+      setTimeout(() => setMenu(false), 1200);
+    });
+
+    // Close the menu when clicking elsewhere or pressing Escape
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest(".share")) setMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenu(false);
     });
   }
 
@@ -116,6 +155,8 @@
 
   renderHeader();
   renderFooter();
+  renderShare();
   setupWhatsappButtons();
+  setupShare();
   setupBackToTop();
 })();

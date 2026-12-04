@@ -1,8 +1,7 @@
 /* ==========================================================
    Arun Kumar Seva Trust – styles
    1. Variables   2. Base   3. Header   4. Banner   5. Buttons
-   6. Notice   7. Cards   8. Home details page   9. Home page sections
-   10. Footer
+   6. Cards   7. Home details page   8. Home page sections   9. Footer
    ========================================================== */
 
 /* 1. Variables */
@@ -50,6 +49,18 @@ h3 {
 
 a {
   color: var(--primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 img {
@@ -102,6 +113,7 @@ section h2::after {
   z-index: 20;
   background: #fff;
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
 }
 
 .header-bar {
@@ -124,43 +136,6 @@ section h2::after {
   text-decoration: none;
 }
 
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.nav a {
-  padding: 8px 12px;
-  border-radius: 6px;
-  color: var(--ink);
-  font-size: 15.5px;
-  text-decoration: none;
-}
-
-.nav a:hover {
-  background: #eef4f2;
-  color: var(--primary);
-}
-
-.nav a[aria-current="page"] {
-  background: #eef4f2;
-  color: var(--primary);
-  font-weight: 600;
-}
-
-@media (max-width: 900px) {
-  .header-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .nav {
-    margin-left: -12px;
-  }
-}
-
 /* 4. Banner */
 .banner {
   padding: 44px 0 38px;
@@ -168,8 +143,16 @@ section h2::after {
   color: #fff;
 }
 
-.banner.kids {
-  background: linear-gradient(135deg, #8a3b29, var(--accent));
+/* Home page hero: taller, with a soft light on the right */
+.banner.hero {
+  padding: 60px 0 52px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.14), transparent 45%),
+    linear-gradient(135deg, var(--primary-dark), var(--primary));
+}
+
+.banner.hero h1 {
+  font-size: 2.6rem;
 }
 
 .banner h1 {
@@ -195,8 +178,9 @@ section h2::after {
 
 
 @media (max-width: 640px) {
-  .banner h1 {
-    font-size: 1.6rem;
+  .banner h1,
+  .banner.hero h1 {
+    font-size: 1.7rem;
   }
 }
 
@@ -238,23 +222,7 @@ section h2::after {
   border-color: var(--primary);
 }
 
-.btn-outline-light {
-  background: transparent;
-  border-color: #fff;
-  color: #fff;
-}
-
-/* 6. Notice */
-.notice {
-  margin: 24px 0 18px;
-  padding: 12px 16px;
-  border-left: 4px solid var(--green);
-  border-radius: 6px;
-  background: #eef6f2;
-  font-size: 15.5px;
-}
-
-/* 7. Cards (home page lists) */
+/* 6. Cards (home page lists) */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
@@ -373,7 +341,7 @@ li {
   word-break: break-word;
 }
 
-/* 8. Home details pages */
+/* 7. Home details page */
 iframe {
   display: block;
   width: 100%;
@@ -401,11 +369,6 @@ iframe {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin: 0 0 14px;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #eef4f2;
 }
 
 .strength-label {
@@ -431,16 +394,7 @@ iframe {
   font-size: 14px;
 }
 
-/* In the children's banner the box sits on the coloured background */
-.banner .strength {
-  display: inline-flex;
-  min-width: 240px;
-  margin: 16px 0 0;
-  border-color: transparent;
-  background: rgba(255, 255, 255, 0.95);
-}
-
-/* Donation packages (both types) */
+/* Donation packages */
 .packages {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
@@ -469,12 +423,16 @@ iframe {
 }
 
 .amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
   font-size: 1.3rem;
   font-weight: 700;
 }
 
 .test-tag {
-  margin-left: 8px;
+  white-space: nowrap;
   padding: 1px 8px;
   border-radius: 4px;
   background: #fff3cd;
@@ -484,157 +442,245 @@ iframe {
   vertical-align: middle;
 }
 
-/* Type A: old age home. Information left, help panel right */
-.layout-a {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: 28px;
-  align-items: start;
+/* Details banner leaves room for the facts strip that overlaps it */
+.banner.detail {
+  padding-bottom: 72px;
 }
 
-.panel {
-  position: sticky;
-  top: 90px;
-  margin-top: 26px;
-  padding: 20px;
+/* Facts strip, overlapping the bottom of the banner */
+.facts {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 16px;
+  margin-top: -32px;
+  position: relative;
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 16px 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--card);
   box-shadow: var(--shadow);
 }
 
-.panel h2 {
-  font-size: 1.3rem;
+.fact span {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.panel h2::after {
-  margin-bottom: 14px;
+.fact strong {
+  color: var(--ink);
+  font-size: 1.05rem;
 }
 
-.panel h3 {
-  margin-top: 16px;
-}
-
-.donate-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-}
-
-.donate-row .muted {
-  margin: 0;
-}
-
-@media (max-width: 860px) {
-  .layout-a {
-    grid-template-columns: 1fr;
-  }
-
-  .panel {
-    position: static;
-    order: -1;
-  }
-}
-
-/* Type B: children's home. Donation tiles first, then two columns */
-.tiles {
+/* Ways to help: four compact cards */
+.help-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 16px;
 }
 
-.tile {
+.help-card {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 6px;
-  padding: 20px;
-  border: 2px solid var(--accent);
+  padding: 18px;
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--card);
   color: var(--ink);
   text-decoration: none;
-  transition: background 0.15s, transform 0.15s;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
 
-.tile:hover {
-  background: #fbeee9;
+.help-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
   transform: translateY(-2px);
 }
 
-.tile strong {
-  color: #8a3b29;
+.help-card strong {
+  margin-top: 4px;
+  color: var(--primary-dark);
   font-family: Georgia, serif;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
 }
 
-.tile-go {
-  margin-top: 4px;
+.help-card .muted {
+  margin: 0;
+  font-size: 15px;
+}
+
+.help-go {
+  margin-top: auto;
+  padding-top: 6px;
   color: var(--accent);
   font-weight: 600;
 }
 
-.layout-b {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
+/* Tabs: Overview, Donate, Contact */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin: 28px 0 0;
+  border-bottom: 2px solid var(--line);
 }
 
-.layout-b .tag {
-  background: #f8e4dc;
-  color: #8a3b29;
+.tab {
+  margin-bottom: -2px;
+  padding: 12px 22px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--primary-dark);
+}
+
+.tab[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--primary-dark);
+}
+
+.tab-donate {
+  color: var(--accent);
+}
+
+.tab-panel {
+  padding-top: 28px;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.tab-panel > h2:not(:first-child) {
+  margin-top: 40px;
 }
 
 @media (max-width: 760px) {
-  .layout-b {
-    grid-template-columns: 1fr;
-    gap: 0;
+  .tab {
+    flex: 1;
+    padding: 12px 6px;
+    text-align: center;
+  }
+
+  /* Phones: strength on its own row, area and phone side by side */
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .facts .strength {
+    grid-column: 1 / -1;
+  }
+
+  /* Two cards per row to keep the page short */
+  .help-grid,
+  .packages {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .help-card,
+  .package {
+    padding: 14px;
+  }
+
+  .help-card .muted {
+    font-size: 14px;
   }
 }
 
-/* 9. Home page sections */
-.lead {
-  max-width: 44em;
-  margin: 0 0 20px;
-  font-size: 1.1rem;
-}
-
+/* 8. Home page sections */
 .how {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
 }
 
-.how div {
-  padding: 16px 18px;
+.how > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--card);
 }
 
 .how strong {
-  display: block;
   color: var(--primary-dark);
   font-family: Georgia, serif;
+  font-size: 1.1rem;
 }
 
-.how span {
+.how > div > span:last-child {
   color: var(--muted);
   font-size: 15px;
 }
 
-.blurb {
-  max-width: 44em;
-  margin: -8px 0 20px;
-  color: var(--muted);
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-/* 10. Footer and back-to-top */
+.place {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.place .icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+/* Round icon used on donation types and packages */
+.icon-badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eef4f2;
+  color: var(--primary);
+}
+
+/* 9. Footer and back-to-top */
 #site-footer {
   margin-top: 40px;
-  padding: 32px 0;
+  padding: 36px 0 28px;
   background: #17302f;
   color: #d5e0de;
   font-size: 15px;
@@ -644,10 +690,48 @@ iframe {
   color: #f1c3b6;
 }
 
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 28px;
+}
+
+.footer-grid strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #fff;
+}
+
+.footer-name {
+  font-family: Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.footer-grid p {
+  margin: 0;
+}
+
+.footer-grid ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-grid li {
+  margin: 4px 0;
+  font-size: 15px;
+}
+
+@media (max-width: 640px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .to-top {
   position: fixed;
-  right: 18px;
-  bottom: 18px;
+  right: 22px;
+  bottom: 78px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -663,4 +747,155 @@ iframe {
 
 .to-top[hidden] {
   display: none;
+}
+
+/* Hero with founder card */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-grid h1 {
+  margin-bottom: 10px;
+}
+
+.hero-grid p {
+  margin: 0 0 14px;
+}
+
+.hero-text {
+  max-width: 34em;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.hero-grid .actions {
+  margin-top: 26px;
+}
+
+.founder {
+  justify-self: end;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.founder img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.founder figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px 14px;
+}
+
+.founder strong {
+  color: var(--primary-dark);
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.founder span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 760px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .founder {
+    justify-self: start;
+    max-width: 200px;
+  }
+}
+
+/* Floating Share button (bottom-right, every page) */
+.share {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 25;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s;
+}
+
+.share-btn:hover {
+  transform: scale(1.06);
+}
+
+.share .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.share-menu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  min-width: 170px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+}
+
+.share-menu[hidden] {
+  display: none;
+}
+
+.share-menu a,
+.share-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share-menu .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.share-menu a:hover,
+.share-menu button:hover {
+  background: #eef4f2;
 }

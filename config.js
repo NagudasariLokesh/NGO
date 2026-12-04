@@ -10,6 +10,18 @@ window.NGO = {
   tagline: "Care, dignity and a family for every elder",
   email: "info@arunkumarseva.org",
 
+  // Founder card on the home page.
+  // PLACEHOLDER: replace the name, role and photo (images/founder.svg is a dummy picture) with the real ones.
+  // To use a new photo, put the file in images/ and change "photo" (for example "images/founder.jpg").
+  founder: {
+    name: "Arun Kumar",
+    role: "Founder",
+    photo: "images/founder.svg"
+  },
+
+  // Text sent along with the Share button
+  shareText: "Help support old age homes and children's homes in Visakhapatnam.",
+
   // Which number each button sends its message to
   whatsapp: {
     oldAgeDonate: "917601059161", // Donate buttons on Old Age Homes

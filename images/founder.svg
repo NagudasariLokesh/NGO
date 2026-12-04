@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Arun Kumar (dummy photo)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe3de"/>
+      <stop offset="1" stop-color="#a9c8c0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <path d="M60 400c0-84 60-130 140-130s140 46 140 130z" fill="#2f5d58"/>
+  <path d="M170 270h60l-30 52z" fill="#f4f1ea"/>
+  <rect x="176" y="236" width="48" height="44" rx="14" fill="#c98f6b"/>
+  <ellipse cx="200" cy="170" rx="62" ry="74" fill="#d9a07a"/>
+  <path d="M138 160c-4-62 38-86 70-84 38 2 60 32 54 86-8-30-30-48-60-48s-54 14-64 46z" fill="#2b2420"/>
+  <circle cx="178" cy="178" r="5" fill="#2b2420"/>
+  <circle cx="222" cy="178" r="5" fill="#2b2420"/>
+  <path d="M182 214q18 14 36 0" fill="none" stroke="#8a4f3a" stroke-width="5" stroke-linecap="round"/>
+</svg>
