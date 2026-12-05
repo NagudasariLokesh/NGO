@@ -2,6 +2,7 @@
    Arun Kumar Seva Trust – styles
    1. Variables   2. Base   3. Header   4. Banner   5. Buttons
    6. Cards   7. Home details page   8. Home page sections   9. Footer
+   10. Responsive (laptop, tablet and phone sizes, all in one place at the end)
    ========================================================== */
 
 /* 1. Variables */
@@ -77,10 +78,6 @@ img {
   padding: 30px 0;
   text-align: center;
   color: var(--muted);
-}
-
-.empty[hidden] {
-  display: none;
 }
 
 section {
@@ -170,13 +167,6 @@ section h2::after {
   color: #fff;
 }
 
-
-@media (max-width: 640px) {
-  .banner h1,
-  .banner.hero h1 {
-    font-size: 1.7rem;
-  }
-}
 
 /* 5. Buttons */
 .actions {
@@ -415,6 +405,7 @@ iframe {
 }
 
 .facts > div {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -435,34 +426,47 @@ iframe {
 .fact strong {
   color: var(--ink);
   font-size: 1.05rem;
+  overflow-wrap: anywhere;
 }
 
 /* Ways to help: four compact cards */
 
 /* Need Help cards */
 .case-cards {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  grid-template-columns: repeat(3, 1fr);
   align-items: start;
 }
 
-.progress {
-  height: 10px;
-  margin: 14px 0 6px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: #e4ebe9;
+.case-photo {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-position: center 22%; /* keeps faces in view when a photo is cropped */
+  object-fit: cover;
+  background: #e3ecea;
 }
 
-.progress-bar {
-  height: 100%;
-  border-radius: 999px;
-  background: var(--green);
+.card-body .callout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #eef6f2;
 }
 
-.card-body .progress-text {
-  margin: 0 0 14px;
+.callout span {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.callout strong {
+  color: var(--primary-dark);
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
 }
 
 .bank-details {
@@ -497,15 +501,51 @@ iframe {
   margin-top: 18px;
 }
 
+.filters + .case-cards {
+  margin-top: 20px;
+}
+
 .container > .test-note {
   margin: 20px 0 0;
 }
 
-/* On wide screens the map is taller, which gives the pinned donate card more room */
-@media (min-width: 901px) {
-  iframe {
-    height: 540px;
-  }
+.callout-text {
+  font-family: inherit !important;
+  font-size: 1.05rem !important;
+  line-height: 1.4 !important;
+}
+
+/* Filter buttons on the Support Workers page */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.filter {
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter:hover {
+  border-color: var(--primary);
+}
+
+.filter[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.case-card[hidden] {
+  display: none;
 }
 
 /* Details: information left, "Support this home" card right */
@@ -604,37 +644,6 @@ iframe {
   width: 16px;
   height: 16px;
   color: var(--accent);
-}
-
-@media (max-width: 900px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-
-  /* Donate card first on phones */
-  .donate-card {
-    order: -1;
-  }
-
-  .facts {
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .facts .strength {
-    grid-column: 1 / -1;
-  }
-}
-
-/* Small phones: give the package names more room */
-@media (max-width: 480px) {
-  .donate-card {
-    padding: 18px 16px;
-  }
-
-  .pack-row .icon-badge {
-    display: none;
-  }
 }
 
 /* 8. Home page sections */
@@ -753,12 +762,6 @@ iframe {
   font-size: 15px;
 }
 
-@media (max-width: 640px) {
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .to-top {
   position: fixed;
   right: 22px;
@@ -843,18 +846,6 @@ iframe {
   font-size: 14px;
 }
 
-@media (max-width: 760px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .founder {
-    justify-self: start;
-    max-width: 200px;
-  }
-}
-
 /* Floating Share button (bottom-right, every page) */
 .share {
   position: fixed;
@@ -929,4 +920,168 @@ iframe {
 .share-menu a:hover,
 .share-menu button:hover {
   background: #eef4f2;
+}
+
+/* ==========================================================
+   10. Responsive
+   Laptop / desktop: 1025px and wider (the normal styles above)
+   Tablet:           641px to 1024px
+   Phone:            640px and narrower
+   js/details.js pins the donate card only above 900px, which matches
+   the single-column layout below.
+   ========================================================== */
+
+/* Large screens: a little more room */
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* ----- Tablet ----- */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .banner.hero {
+    padding: 52px 0 44px;
+  }
+
+  .banner.hero h1 {
+    font-size: 2.3rem;
+  }
+
+  .banner.detail {
+    padding: 56px 0 80px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr 200px;
+    gap: 32px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+  }
+
+  iframe {
+    height: 380px;
+  }
+
+  .case-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet in portrait: the donate card goes above the details */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .donate-card {
+    order: -1;
+  }
+}
+
+/* ----- Phone ----- */
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  section {
+    padding: 20px 0 6px;
+  }
+
+  section h2 {
+    font-size: 1.4rem;
+  }
+
+  .banner {
+    padding: 34px 0 30px;
+  }
+
+  .banner.hero {
+    padding: 36px 0 34px;
+  }
+
+  .banner.detail {
+    padding: 36px 0 72px;
+  }
+
+  .banner h1,
+  .banner.hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .founder {
+    justify-self: start;
+    max-width: 200px;
+  }
+
+  .cards,
+  .case-cards {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .facts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .facts > div {
+    padding: 14px 14px;
+  }
+
+  .facts .strength {
+    grid-column: 1 / -1;
+  }
+
+  .donate-card {
+    padding: 18px 16px;
+  }
+
+  iframe {
+    height: 260px;
+  }
+
+  /* Full-width buttons are easier to tap */
+  .card-body .actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .share {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .to-top {
+    right: 18px;
+    bottom: 72px;
+  }
+}
+
+/* Small phones: give the package names more room */
+@media (max-width: 480px) {
+  .pack-row .icon-badge {
+    display: none;
+  }
 }

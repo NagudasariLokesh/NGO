@@ -21,6 +21,13 @@
 
   function notFound() {
     return `
+      <section class="banner">
+        <div class="container">
+          <p class="crumb"><a href="index.html">&larr; Home</a></p>
+          <h1>Home not found</h1>
+        </div>
+      </section>
+
       <div class="container">
         <p class="empty">We could not find this home.
           <a href="index.html">Back to the home page</a></p>

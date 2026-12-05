@@ -4,7 +4,7 @@
  *   details.html?type=old-age&id=vanaprastam   old age home
  *   details.html?type=children&id=don-bosco    children's home (same template)
  *   details.html?type=need-help                Need Help (cards in js/cases.js)
- *   details.html?type=workers                  Support Workers (content to be added later)
+ *   details.html?type=workers                  Support Workers (cards in js/workers.js)
  */
 (function () {
   "use strict";
@@ -24,7 +24,7 @@
       noun: "residents",
       back: "Old Age Homes",
       anchor: "old-age",
-      cover: "images/cover-old-age.svg"
+      cover: "images/cover-old-age.jpg"
     },
     children: {
       list: window.HOMES.children,
@@ -34,33 +34,32 @@
       noun: "children",
       back: "Children's Homes",
       anchor: "children",
-      cover: "images/cover-children.svg"
+      cover: "images/cover-children.jpg"
     }
   };
 
-  // Support Workers is a placeholder for now
-  const PLACEHOLDERS = {
-    workers: { title: "Support Workers", text: "Find ways to support workers." }
-  };
-
   const type = param("type");
-  const kind = HOME_TYPES[type] || (PLACEHOLDERS[type] || type === "need-help" ? null : HOME_TYPES["old-age"]);
+  const isCardPage = type === "need-help" || type === "workers";
+  const kind = HOME_TYPES[type] || (isCardPage ? null : HOME_TYPES["old-age"]);
   const home = kind ? P.find(kind.list) : null;
 
   /* ---------- Need Help: every case is a card on this one page ---------- */
   const rupees = (n) => `&#8377;${Number(n).toLocaleString("en-IN")}`;
 
   function caseCard(item) {
-    const percent = Math.min(100, Math.round((item.raised / item.needed) * 100));
     const c = item.concerned;
-    const message = fill(NGO.messages.supportCase, { person: item.name, hospital: item.hospital });
+    const number = (c.phone || "").replace(/\D/g, "");
+    const message = fill(NGO.messages.talkToConcerned, { contact: c.name, person: item.name, hospital: item.hospital });
     const phone = c.phone ? `<a href="tel:${esc(c.phone.replace(/\s/g, ""))}">${esc(c.phone)}</a>` : "";
     const bank = P.bankBlock(item);
+    const talk = number
+      ? `<div class="actions"><a class="btn" target="_blank" rel="noopener" href="${whatsappLink(number, message)}">Talk to concerned person</a></div>`
+      : "";
 
     return `
       <article class="card case-card">
+        <img class="case-photo" src="${esc(item.photo || "images/patient.svg")}" alt="Photo of ${esc(item.name)}" loading="lazy" />
         <div class="card-head">
-          <div class="badge">${esc(item.name.replace(/^Baby of /, "").slice(0, 1).toUpperCase())}</div>
           <div>
             <h3>${esc(item.name)}</h3>
             <div class="sub">${esc(item.hospital)} &middot; ${esc(item.area)}</div>
@@ -69,10 +68,7 @@
         <div class="card-body">
           <p>${esc(item.situation)}</p>
 
-          <div class="progress" role="img" aria-label="${percent}% of the amount raised">
-            <div class="progress-bar" style="width: ${percent}%"></div>
-          </div>
-          <p class="progress-text"><strong>${rupees(item.raised)}</strong> raised of ${rupees(item.needed)}</p>
+          <p class="callout"><span>Amount needed</span><strong>${rupees(item.needed)}</strong></p>
 
           <div class="info">
             ${P.row("Concerned person", esc(`${c.name} (${c.relation})`))}
@@ -81,9 +77,7 @@
 
           ${bank ? `<details class="bank-details"><summary>Bank details</summary>${bank}</details>` : ""}
 
-          <div class="actions">
-            <a class="btn" target="_blank" rel="noopener" href="${whatsappLink(NGO.whatsapp.needHelp, message)}">Support</a>
-          </div>
+          ${talk}
         </div>
       </article>`;
   }
@@ -104,21 +98,86 @@
       </div>`;
   }
 
-  /* ---------- Placeholder pages ---------- */
+  /* ---------- Support Workers: every worker is a card, filtered by group ---------- */
+  const GROUPS = [
+    { key: "all", label: "All" },
+    { key: "community", label: "Community workers" },
+    { key: "staff", label: "Home staff" }
+  ];
 
-  function renderPlaceholder(info) {
+  // The home a worker is linked to (looked up in js/data.js)
+  const allHomes = [...window.HOMES.oldAge, ...window.HOMES.children];
+  const homeOf = (worker) => allHomes.find((h) => h.id === worker.homeId);
+
+  // WhatsApp number of a home: its own WhatsApp, else its first mobile number.
+  // Returns "" when it only has a landline.
+  function homeNumber(home) {
+    const clean = (value) => String(value || "").replace(/\D/g, "");
+    const normalise = (digits) => (digits.length === 10 ? `91${digits}` : digits);
+    const candidates = [home.whatsapp, ...(home.phones || [])].map((v) => normalise(clean(v)));
+    return candidates.find((n) => /^91[6-9]\d{9}$/.test(n)) || "";
+  }
+
+  function workerCard(worker) {
+    const home = homeOf(worker);
+    const number = home ? homeNumber(home) : "";
+    const message = home
+      ? fill(NGO.messages.contactHome, { home: home.name, worker: worker.name, role: worker.role })
+      : "";
+    const contact = number
+      ? `<div class="actions"><a class="btn" target="_blank" rel="noopener" href="${whatsappLink(number, message)}">Contact the home</a></div>`
+      : "";
+
+    return `
+      <article class="card case-card" data-group="${esc(worker.group)}">
+        <img class="case-photo" src="${esc(worker.photo || "images/patient.svg")}" alt="Photo of ${esc(worker.name)}" loading="lazy" />
+        <div class="card-head">
+          <div>
+            <h3>${esc(worker.name)}</h3>
+            <div class="sub">${esc(worker.role)}${home ? ` &middot; ${esc(home.name)}` : ""}</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p>${esc(worker.situation)}</p>
+          <p class="callout"><span>${esc(worker.help.kind)}</span><strong class="callout-text">${esc(worker.help.text)}</strong></p>
+          ${contact}
+        </div>
+      </article>`;
+  }
+
+  function renderWorkers() {
+    const filters = GROUPS.map(
+      (g, i) => `<button class="filter" type="button" data-filter="${g.key}" aria-pressed="${i === 0}">${esc(g.label)}</button>`
+    ).join("");
+
     return `
       <section class="banner">
         <div class="container">
           <p class="crumb"><a href="index.html">&larr; Home</a></p>
-          <h1>${esc(info.title)}</h1>
-          <p>${esc(info.text)}</p>
+          <h1>Support Workers</h1>
+          <p>Community workers and home staff who can be supported.</p>
         </div>
       </section>
 
       <div class="container">
-        <p class="empty">This page is coming soon.</p>
+        <p class="test-note">These workers are test data and will be replaced with real, verified ones.</p>
+        <div class="filters" role="group" aria-label="Show">${filters}</div>
+        <div class="cards case-cards">${window.WORKERS.map(workerCard).join("")}</div>
       </div>`;
+  }
+
+  // Show only the cards of the chosen group
+  function setupFilters() {
+    const buttons = Array.from(page.querySelectorAll(".filter"));
+    const cards = Array.from(page.querySelectorAll(".case-card"));
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+        cards.forEach((card) => {
+          card.hidden = button.dataset.filter !== "all" && card.dataset.group !== button.dataset.filter;
+        });
+      });
+    });
   }
 
   /* ---------- Home details (one template for every home) ---------- */
@@ -187,9 +246,10 @@
     return;
   }
 
-  if (PLACEHOLDERS[type]) {
-    document.title = `${PLACEHOLDERS[type].title} – ${NGO.name}`;
-    page.innerHTML = renderPlaceholder(PLACEHOLDERS[type]);
+  if (type === "workers") {
+    document.title = `Support Workers – ${NGO.name}`;
+    page.innerHTML = renderWorkers();
+    setupFilters();
     return;
   }
 

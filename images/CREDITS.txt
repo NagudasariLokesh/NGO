@@ -1,0 +1,26 @@
+Sample photos
+=============
+These photos are free stock photos from Pexels (https://www.pexels.com, Pexels License: free to use,
+attribution not required). They are SAMPLES for the demo only. They show people who are not connected
+to this trust. Replace every one of them with the real photos before the site goes live.
+
+Each file is named after where it is used. The number is the Pexels photo id:
+https://www.pexels.com/photo/<id>/
+
+images/founder.jpg ................... 34423732
+images/cover-old-age.jpg ............. 7728867
+images/cover-children.jpg ............ 1895114
+images/patients/test-case-1.jpg ...... 16355252
+images/patients/test-case-2.jpg ...... 29442524
+images/patients/test-case-3.jpg ...... 13071794
+images/patients/test-case-4.jpg ...... 40032085
+images/patients/test-case-5.jpg ...... 20505532
+images/patients/test-case-6.jpg ...... 18786324
+images/workers/test-worker-1.jpg ..... 9346161
+images/workers/test-worker-2.jpg ..... 18442421
+images/workers/test-worker-3.jpg ..... 3869086
+images/workers/test-worker-4.jpg ..... 18459210
+images/workers/test-worker-5.jpg ..... 33329918
+images/workers/test-worker-6.jpg ..... 11347737
+
+images/patient.svg is only the grey fallback shown when a case or worker has no photo.

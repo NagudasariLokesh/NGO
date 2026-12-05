@@ -11,23 +11,23 @@ window.NGO = {
   email: "info@arunkumarseva.org",
 
   // Founder card on the home page.
-  // PLACEHOLDER: replace the name, role and photo (images/founder.svg is a dummy picture) with the real ones.
+  // PLACEHOLDER: replace the name, role and photo (images/founder.jpg is a sample photo) with the real ones.
   // To use a new photo, put the file in images/ and change "photo" (for example "images/founder.jpg").
   founder: {
     name: "Arun Kumar",
     role: "Founder",
-    photo: "images/founder.svg"
+    photo: "images/founder.jpg"
   },
 
   // Text sent along with the Share button
   shareText: "Help support old age homes and children's homes in Visakhapatnam.",
 
-  // Which number each button sends its message to
+  // Which number each button sends its message to.
+  // (The Need Help "Talk to concerned person" button uses the number in js/cases.js.)
   whatsapp: {
     oldAgeDonate: "917601059161", // Donate buttons on Old Age Homes
     childrenDonate: "918179775966", // Donate buttons on Children's Homes
-    listNgo: "919515881194", // "List your NGO" button
-    needHelp: "918179775966" // "Support" button on Need Help cases
+    listNgo: "919515881194" // "List your NGO" button
   },
 
   // Donation categories shown on each home's page.
@@ -65,11 +65,12 @@ window.NGO = {
     ]
   },
 
-  // Pre-typed WhatsApp messages. {item}, {home}, {package}, {amount}, {person} and {hospital} are filled in by the page.
+  // Pre-typed WhatsApp messages. {item}, {home}, {package}, {amount}, {person}, {hospital}, {contact}, {worker} and {role} are filled in by the page.
   messages: {
     donateTo: "I would like to donate for {item} at {home}. Please share the details of donation process.",
     donatePackage: "I would like to donate the {package} package (Rs. {amount}) at {home}. Please share the details of donation process.",
     listNgo: "I want to list my NGO, please share me the details.",
-    supportCase: "I would like to support {person}, who is in {hospital}. Please share how I can help."
+    contactHome: "Hello {home}, I saw {worker} ({role}) on Arun Kumar Seva Trust and would like to help. Please tell me how I can support.",
+    talkToConcerned: "Hello {contact}, I saw the case of {person} ({hospital}) on Arun Kumar Seva Trust and would like to help. Please tell me how I can support."
   }
 };
